@@ -31,13 +31,16 @@ Group
     grpPorousHeatTransferSolvers
 
 Description
-    Transient solver for compressible and incompressible flow in porous media with melting/solidification in the condenced (solid) phase.
-    
-    Optional mesh motion.
+    Transient solver for compressible flow in porous media with energy release, 
+    phase change in the porous frame, etc.
+    Main feature: melting and solidification in the solid frame.
+    No mass transitions, chemical reactions.
 
-    Uses the flexible PIMPLE (PISO-SIMPLE) solution for time-resolved simulations.
+    Uses the flexible PIMPLE (PISO-SIMPLE) solution for time-resolved and
+    pseudo-transient simulations.
 
 Note
+   Consistent mode for PIMPLE is desabled.
    By S. S. Fetsov.
    Laboratory of Fluid Mechanics, Instutue of Automation and Controll Process FEB RAS,
    Vladivostok, Russia.
@@ -63,7 +66,8 @@ int main(int argc, char *argv[])
 {
     argList::addNote
     (
-        "Transient solver for flow in porous media with phase transition in the porous frame."
+        "Transient solver for compressible flow in porous media.\n"
+        "Main feature: melting and solidification in the solid frame."
     );
 
     #include "postProcess.H"
