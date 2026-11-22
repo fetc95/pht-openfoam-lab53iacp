@@ -1,0 +1,25 @@
+porosityKinematics/porosityKinematics.C
+
+relativeThermalConductivityModels/relativeThermalConductivityModel/relativeThermalConductivityModel.C
+relativeThermalConductivityModels/linear/linear.C
+relativeThermalConductivityModels/LandauerLinear/LandauerLinear.C
+relativeThermalConductivityModels/TichaPabst/TichaPabst.C
+relativeThermalConductivityModels/MaxwellEucken/MaxwellEucken.C
+relativeThermalConductivityModels/CobleKingery/CobleKingery.C
+
+heatTransferModels/heatTransferModel/heatTransferModel.C
+heatTransferModels/volConstant/volConstant.C
+heatTransferModels/surfConstant/surfConstant.C
+heatTransferModels/power/power.C
+
+dragModels/dragModel/dragModel.C
+dragModels/DarcyForchheimer/DarcyForchheimer.C
+dragModels/Ergun/Ergun.C
+
+virtualMassModels/virtualMassModel/virtualMassModel.C
+virtualMassModels/none/none.C
+virtualMassModels/constant/constant.C
+virtualMassModels/simple/simple.C
+virtualMassModels/Nigmatulin/Nigmatulin.C
+
+LIB = $(FOAM_USER_LIBBIN)/libporosityKinematics

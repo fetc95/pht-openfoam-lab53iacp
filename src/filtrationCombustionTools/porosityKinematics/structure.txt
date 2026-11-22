@@ -1,0 +1,66 @@
+porosityKinematics/
+├── Make
+│   ├── files
+│   └── options
+├── relativeThermalConductivityModels
+│   ├── relativeThermalConductivityModel
+│   │   ├── relativeThermalConductivityModel.H
+│   │   └── relativeThermalConductivityModel.C
+│   ├── linear
+│   │   ├── linear.H
+│   │   └── linear.C
+│   ├── LandauerLinear
+│   │   ├── LandauerLinear.H
+│   │   └── LandauerLinear.C
+│   ├── TichaPabst
+│   │   ├── TichaPabst.H
+│   │   └── TichaPabst.C
+│   ├── MaxwellEucken
+│   │   ├── MaxwellEucken.H
+│   │   └── MaxwellEucken.C
+│   └── CobleKingery
+│       ├── CobleKingery.H
+│       └── CobleKingery.C
+├── heatTransferModels
+│   ├── heatTransferModel
+│   │   ├── heatTransferModel.H
+│   │   └── heatTransferModel.C
+│   ├── volConstant
+│   │   ├── volConstant.H
+│   │   └── volConstant.C
+│   ├── surfConstant
+│   │   ├── surfConstant.H
+│   │   └── surfConstant.C
+│   └── power
+│       ├── power.H
+│       └── power.C
+├── dragModels
+│   ├── dragModel
+│   │   ├── dragModel.H
+│   │   └── dragModel.C
+│   ├── DarcyForchheimer
+│   │   ├── DarcyForchheimer.H
+│   │   └── DarcyForchheimer.C
+│   └── Ergun
+│       ├── Ergun.H
+│       └── Ergun.C
+├── virtualMassModels
+│   ├── virtualMassModel
+│   │   ├── virtualMassModel.H
+│   │   └── virtualMassModel.C
+│   ├── none
+│   │   ├── none.H
+│   │   └── none.C
+│   ├── constant
+│   │   ├── constant.H
+│   │   └── constant.C
+│   ├── simple
+│   │   ├── simple.H
+│   │   └── simple.C
+│   └── Nigmatulin
+│       ├── Nigmatulin.H
+│       └── Nigmatulin.C
+└── porosityKinematics
+    ├── porosityKinematics.C
+    ├── porosityKinematics.H
+    └── porosityKinematicsI.H
