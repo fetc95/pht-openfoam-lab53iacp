@@ -1,7 +1,7 @@
 {
 	// calculating fuel and product solid species
 	
-	volScalarField factorReact = Foam::pos0(Tc-TCombInit) * Y[oxidiserIndex]*Acomb*exp(-EdivR/Tc);//Y[oxidiserIndex]//Oxdsr
+	volScalarField factorReact = Foam::pos0(Tc-TCombInit) * Y[oxidiserIndex]*RRM->RRC(fuelRhoEff,Tc);//Y[oxidiserIndex]//Acomb*exp(-EdivR/Tc)
 
 	Info<< "EulerImplicit: Solving for solid species effective densities" << endl;
 /*    fvScalarMatrix fuelEqn

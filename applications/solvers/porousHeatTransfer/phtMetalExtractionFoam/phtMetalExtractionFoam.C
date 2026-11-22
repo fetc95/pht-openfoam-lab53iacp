@@ -25,21 +25,24 @@ License
     along with OpenFOAM.  If not, see <http://www.gnu.org/licenses/>.
 
 Application
-    nigmatulinMetalExtractionFoam
+    phtMetalExtractionFoam
 
 Group
     grpCompressibleSolvers
 
 Description
-    Transient solver for turbulent flow of compressible fluids for HVAC and
-    similar applications, with optional mesh motion and mesh topology changes.
-
-    Uses the flexible PIMPLE (PISO-SIMPLE) solution for time-resolved and
-    pseudo-transient simulations.
-
+    Transient solver for porous media containing combustibles 
+    with metal impureties that melt and evaportate within the combustion wave.
+    Can be also used for PCMs and other simple porous media applications.
+    
+    Uses porosityKinematics class: various heat transfer models, drag models, 
+    thermal conductivity, virtual mass.
+    Can use various reaction models: Arrhenius, constant, autocatalysis.
+    
 Note
-   The motion frequency of this solver can be influenced by the presence
-   of "updateControl" and "updateInterval" in the dynamicMeshDict.
+    by S. S. Fetsov
+    Metal evaporation is in the test mode.
+    Consistent mode of PIMPLE is disabled.
 
 \*---------------------------------------------------------------------------*/
 
@@ -47,6 +50,7 @@ Note
 #include "dynamicFvMesh.H"
 //#include "fvMesh.H"
 //#include "fluidThermo.H"
+#include "turbulentFluidThermoModel.H"
 #include "psiReactionThermo.H"
 #include "solidThermo.H"
 #include "bound.H"
@@ -56,6 +60,8 @@ Note
 #include "fvOptions.H"
 #include "localEulerDdtScheme.H"
 #include "fvcSmooth.H"
+#include "porosityKinematics.H"
+#include "reactionRateModel.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -112,6 +118,8 @@ int main(int argc, char *argv[])
             );
         }
 */
+        turbulence->validate();
+
         if (LTS)
         {
             #include "setRDeltaT.H"
@@ -189,6 +197,11 @@ int main(int argc, char *argv[])
                 {
                     #include "pEqn.H"
                 }
+            }
+			
+			if (pimple.turbCorr())
+            {
+                turbulence->correct();
             }
         }
 

@@ -2,7 +2,7 @@
 
 //    D_g = D_g0 * pow(thermo.T()/T_norm, b);
     
-	volScalarField factorReact(Foam::pos0(Tc-TCombInit) * fuelRhoEff * Acomb * exp(-EdivR/Tc));
+	volScalarField factorReact(Foam::pos0(Tc-TCombInit) * fuelRhoEff * RRM->RRC(fuelRhoEff,Tc));//Acomb * exp(-EdivR/Tc));
 	
 	volScalarField& Oxdsr = Y[oxidiserIndex];
 	

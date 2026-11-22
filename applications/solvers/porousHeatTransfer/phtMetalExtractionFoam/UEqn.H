@@ -1,28 +1,21 @@
 // Solve the Momentum equation
 
-//MRF.correctBoundaryVelocity(U);
-/*
-dimensionedVector g(dimLength/dimTime/dimTime,vector(0,-9.81,0));
-KdField = 1. / (1./KD + (1./KdEnd-1./KD)*eta);*/
+volVectorField virtualMass = porKin->VM(rho, U);
+volTensorField dev2U("dev2U",a_g*turbulence->muEff()*dev2(T(fvc::grad(U))));
+//surfaceVectorField dev2U("dev2U", fvc::flux(turbulence->muEff()*dev2(T(fvc::grad(U)))));
+
 tmp<fvVectorMatrix> tUEqn
 (
       
     fvm::ddt(a_g, rho, U) 
     + fvm::div(phi, U)
-    + a_g * rho * chi * (1 - a_g) * (
-    fvc::ddt(U) + (U & fvc::grad(U))
-	)
-//    + fvm::Sp(a_g*a_g*KdField * thermo.mu() + rho * F * mag(U), U)
-	 + fvm::Sp
-	 (
-	     /*a_g*a_g*/(
-		     (150*(1-a_g)*(1-a_g)/(prtclDmtr*prtclDmtr*a_g/*a_g*a_g*/)) * thermo.mu() 
-		     + rho * (1.75*(1-a_g)/(prtclDmtr/*a_g*a_g*a_g*/)) * mag(/*a_g*/U)
-			 ), 
-		U
-	 )
+    + virtualMass
+	+ fvm::Sp((porKin->KD() * turbulence->muEff() + rho * porKin->KD2() * mag(a_g*U))*a_g*a_g, U)
 //  + MRF.DDt(rho, U)
-//  - fvm::laplacian(mu, U)
+//  - fvm::laplacian(a_g*thermo.mu(), U)
+//    + turbulence->divDevRhoReff(U)
+	- fvc::div(dev2U)
+	- fvm::laplacian(a_g*turbulence->muEff(), U)
  ==
     a_g*rho*gu
     + fvOptions(a_g, rho, U)

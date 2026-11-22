@@ -1,5 +1,5 @@
 {
-    HTcoef = HTcoef0 * pow((1 - a_g) / (1-a_g0),HTorder);
+    volScalarField HTcoef = porKin->KH();//HTcoef0 * pow((1 - a_g) / (1-a_g0),HTorder);
 	
 	volScalarField& he = thermo.he();
 	volScalarField Qgdot(Q_evap*Rcnd);
@@ -12,7 +12,8 @@
         + fvm::div(phi, he)
 		-fvm::Sp(RR, he)
 //		-(c_cf - mu_p*c_cp)*rho_cf0*W_rate*Tc
-        - fvm::laplacian(a_g * thermo.alpha(), he)
+//        - fvm::laplacian(a_g * thermo.alpha(), he)
+      - fvm::laplacian(a_g * turbulence->alphaEff(), he)
 //        + fvm::Sp(HTcoef / thermo.Cp(), he)
 //        - HTcoef / thermo.Cp() * he
 /*      + fvc::ddt(rho, K) + fvc::div(phi, K)
@@ -42,8 +43,10 @@
 	
 	volScalarField solidRhoEffCp("solidRhoEffCp",fuelRhoEff*thermoSFuel.Cp() + productRhoEff*thermoSProduct.Cp() + metalRhoEff*thermoSMetal.Cp() + inertRhoEff*thermoSInert.Cp());
 	solidKappaEff = fuelVol*thermoSFuel.kappa() + productVol*thermoSProduct.kappa() + metalVol*thermoSMetal.kappa() + inertVol*thermoSInert.kappa();
+    solidKappaEff *= porKin->relativeKappa() / (1.-a_g);
+    solidKappaEff += sigmaDPore * pow3(Tc);
 	volScalarField Qsdot(Q_comb * Rcomb - Q_evap * Revp);
-	ddTlFraction = 4*exp(-pow(4*(Tc-T_melt)/deltaMelt,2)) / (Foam::sqrt(Foam::constant::mathematical::pi)*deltaMelt);
+	ddTlFraction = 4*exp(-pow(4*(Tc-T_melt)/deltaMelt,2)) / (Foam::sqrt(constant::mathematical::pi)*deltaMelt);
 
     fvScalarMatrix TcEqn
     (
