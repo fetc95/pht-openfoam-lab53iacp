@@ -1,0 +1,6 @@
+reactionRateModel/reactionRateModel.C
+constant/constant.C
+Arrhenius/Arrhenius.C
+autocatalysis/autocatalysis.C
+
+LIB = $(FOAM_USER_LIBBIN)/libreactionRateModels
