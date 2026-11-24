@@ -16,13 +16,13 @@ FoamFile
 
 dimensions      [0 0 0 0 0 0 0];
 
-internalField   uniform 0.4;
+internalField   uniform 0.4;;
 
 boundaryField
 {
     floor
     {
-	type            zeroGradient;
+	    type            zeroGradient;
     }
 
     ceiling

@@ -17,7 +17,17 @@ FoamFile
 
 heterogeneousCombustion
 {
-    coeffs (3.28e7 1e3 #eval "66.5e3 / 8.31441" #eval "8./3" 0);
+	rateConstant
+	{
+		type        Arrhenius;
+		coeffs      (1e3 #eval "6.65e4 / 8.31441");
+		value       1;
+	}
+	reactionHeat            3.28e7;
+	xi_x #eval "8./3";
+	xi_sp 0;
+	xi_gp #eval "1+$xi_x-$xi_sp";
+	stoichiometryCoeffs     ($xi_x $xi_sp $xi_gp);
     oxidiser O2;
     gasProduct CO2;
 }

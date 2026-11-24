@@ -2,7 +2,7 @@
 | =========                 |                                                 |
 | \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
 |  \\    /   O peration     | Version:  v2412                                 |
-|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
 |    \\/     M anipulation  |                                                 |
 \*---------------------------------------------------------------------------*/
 FoamFile
@@ -13,11 +13,31 @@ FoamFile
     location    "constant";
     object      interphaseProperties;
 }
-// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-virtualMassCoeff    0;
-d                   2e-3;
-Kh0                 1e4;
-KhOrder             #eval "2./3";
+// ************************************************************************* //
+
+relativeThermalConductivityModel
+{
+    type        linear;
+    B           2; 
+}
+
+heatTransferModel
+{
+    type        power;    // or volConstant, power
+    KH0         2.5e4;
+	b       #eval "2./3";
+}
+
+dragModel
+{
+    type        Ergun;           // or DarcyForchheimer
+    d           2e-3;           // [m]
+}
+
+virtualMassModel
+{
+    type        none;      // or none, constant, simple
+}
 
 // ************************************************************************* //

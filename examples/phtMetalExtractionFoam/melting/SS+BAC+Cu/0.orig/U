@@ -22,26 +22,17 @@ boundaryField
 {
     floor
     {
-//        type            fixedValue;
-//        value           uniform (0 0.2 0);//(0 0.2 0)
-//        type           zeroGradient;
-//	    type         fluxCorrectedVelocity;
-        type           codedFixedValue;
-	value          uniform (0 0 0);
-	name           filtrationVelocity;
-	code
-	#{
-		vector filtrationVelocity(0,0.2,0);
-		const volScalarField ra(scalar(1)/this->db().lookupObject<volScalarField>("Porosity"));
-		operator==(filtrationVelocity*ra.boundaryField()[ra.mesh().boundaryMesh().findPatchID("floor")]);
-	#};
-
+        type                flowRateInletVelocity;
+        massFlowRate        #eval "0.2*0.01";
+        extrapolateProfile  yes;
+        rho                 Porosity;
+        value               uniform (0 0 0);
     }
 
     ceiling
     {
-	    type            zeroGradient;
-//	    type         fluxCorrectedVelocity;
+	      type         fluxCorrectedVelocity;
+	      rho          rhoEff.fluid;
     }
 	
     frontAndBack

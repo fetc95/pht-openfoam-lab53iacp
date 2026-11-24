@@ -9,31 +9,32 @@ FoamFile
 {
     version     2.0;
     format      ascii;
-    class       dictionary;
-    location    "constant";
-    object      fvOptions;
+    class       volScalarField;
+    object      Porosity0;
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-/*
-energyRelease
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0.4;;
+
+boundaryField
 {
-    type            scalarSemiImplicitSource;
-
-    selectionMode   all;
-//	cellZone        heatSource;
-	
-	h 100;
-	Tinf 300;
-	R 5;
-
-	volumeMode      specific;
-
-    injectionRateSuSp
+    floor
     {
-        Tc           (#eval "2*$h*$Tinf/$R" #eval "-2*$h/$R");
+	    type            zeroGradient;
+    }
+
+    ceiling
+    {
+        type            zeroGradient;
+    }
+	
+	frontAndBack
+    {
+        type            empty;
     }
 }
-*/
+
 
 // ************************************************************************* //

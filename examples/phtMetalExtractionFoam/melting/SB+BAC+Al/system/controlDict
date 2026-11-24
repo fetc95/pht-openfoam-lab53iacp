@@ -29,7 +29,7 @@ deltaT          .000001;//30;//0.1;
 
 writeControl    adjustableRunTime;
 
-writeInterval   30;//3600;
+writeInterval   10;//3600;
 
 purgeWrite      0;
 
@@ -47,8 +47,8 @@ runTimeModifiable true;
 
 adjustTimeStep  yes;
 
-maxCo           20;
-maxDeltaT       0.01;//.1;//
+maxCo           60;
+maxDeltaT       0.025;//.1;//
 
 functions 
 { 
@@ -63,7 +63,7 @@ functions
     executeControl  writeTime;
     writeControl      writeTime;
 }*/
-//    #includeFunc  singleGraph
+    #includeFunc  probes
 }
 
 // ************************************************************************* //

@@ -28,7 +28,7 @@ gradSchemes
 divSchemes
 {
     default         Gauss upwind;
-
+	div(dev2U) Gauss linear;
 }
 
 laplacianSchemes
