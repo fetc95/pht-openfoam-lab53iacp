@@ -1,0 +1,98 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1906                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+scale   1;
+
+H 160e-3;//300e-3;//
+L #eval "25e-3/2";//
+
+angle #eval "2*pi()/72";
+Lx #eval "$L*cos($angle/2)";
+Lz1 #eval "-$L*sin($angle/2)";
+Lz2 #eval "-$Lz1";
+
+N 500;
+
+vertices
+(
+    (0 0 0)
+    ($Lx 0 $Lz1)
+    ($Lx 0 $Lz2)
+//    (0 $H 0)
+    (0 $H 0)
+    ($Lx $H $Lz1)
+    ($Lx $H $Lz2)
+//    (0 $H 0.1)
+);
+
+blocks
+(
+    hex (0 1 4 3 0 2 5 3) (50 $N 1) simpleGrading (0.25 1 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    floor
+    {
+        type patch;
+        faces
+        (
+            (0 1 2 0)
+        );
+    }
+    ceiling
+    {
+        type patch;
+        faces
+        (
+            (3 4 5 3)
+        );
+    }
+    walls
+    {
+        type wall;
+        faces
+        (
+            (1 4 5 2)
+        );
+    }
+	wedgeS1
+    {
+        type wedge;
+        faces
+        (
+            (0 1 4 3)
+        );
+    }
+    wedgeS2
+    {
+        type wedge;
+        faces
+        (
+            (0 2 5 3)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);
+
+// ************************************************************************* //

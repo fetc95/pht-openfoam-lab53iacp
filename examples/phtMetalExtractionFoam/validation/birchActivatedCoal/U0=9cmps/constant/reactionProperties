@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2412                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      reactionProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+heterogeneousCombustion
+{
+	rateConstant
+	{
+		type        Arrhenius;//autocatalysis;//constant;//
+		coeffs      (1e3 #eval "6.65e4 / 8.31441");//(1412.5 #eval "98e3 / 8.31441" 134896 #eval "100e3 / 8.31441");//(1412.5 #eval "98e3 / 8.31441");//
+		value       1;
+	}
+	reactionHeat            3.28e7;
+	xi_x #eval "8./3";
+	xi_sp 0;
+	xi_gp #eval "1+$xi_x-$xi_sp";
+	stoichiometryCoeffs     ($xi_x $xi_sp $xi_gp);
+//    coeffs (3.28e7 1412.5 #eval "98e3 / 8.31441" 134896 #eval "100e3 / 8.31441" #eval "8./3" 0);
+    oxidiser O2;
+    gasProduct CO2;
+}
+
+evaporationCondensation
+{
+//    coeffs (3014e3 2540);
+	coeffs (3014e3 2e4);
+	Aevp     1;
+    gasMetal Metal;
+}
+
+// ************************************************************************* //

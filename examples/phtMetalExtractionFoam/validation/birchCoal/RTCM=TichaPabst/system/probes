@@ -1,0 +1,28 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+  =========                 |
+  \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
+   \\    /   O peration     | Version:  v1912
+    \\  /    A nd           | Website:  www.openfoam.com
+     \\/     M anipulation  |
+-------------------------------------------------------------------------------
+Description
+    Writes out values of fields from cells nearest to specified locations.
+
+\*---------------------------------------------------------------------------*/
+
+#includeEtc "caseDicts/postProcessing/probes/probes.cfg"
+
+fields (T.fluid T.solid);
+probeLocations
+(
+    (0 10e-3 0)
+    (0 40e-3 0)
+    (0 70e-3 0)
+    (0 100e-3 0)
+    (0 130e-3 0)
+    (0 160e-3 0)
+);
+
+executeControl  writeTime;
+writeControl      writeTime;
+// ************************************************************************* //
