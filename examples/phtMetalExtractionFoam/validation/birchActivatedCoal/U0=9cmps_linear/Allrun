@@ -1,0 +1,18 @@
+#!/bin/sh
+cd ${0%/*} || exit 1                        # Run from this directory
+. $WM_PROJECT_DIR/bin/tools/RunFunctions    # Tutorial run functions
+
+runApplication blockMesh
+
+restore0Dir
+cp constant/Porosity0.orig constant/Porosity0
+
+runApplication setFields
+cp constant/Porosity0 0/Porosity
+sed -i "/object/s/Porosity0/Porosity/" 0/Porosity
+runApplication $(getApplication)
+paraFoam -touch -vtk
+#echo Running $(getApplication)
+#$(getApplication) > /dev/null
+
+#------------------------------------------------------------------------------

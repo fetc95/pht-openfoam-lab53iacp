@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1906                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      fvOptions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+avgHeatLoss
+{
+	type    scalarCodedSource;
+	
+	    selectionMode     all;
+		fields            (T.solid);
+		name              volHeatLoss;
+		
+		codeAddSup
+        #{
+			const dimensionedScalar Tinf(dimTemperature,300);
+			const dimensionedScalar h(dimEnergy/dimTime/dimArea/dimTemperature,6);
+			const dimensionedScalar R(dimLength,0.0125);
+			const dimensionedScalar sigma(constant::physicoChemical::sigma);//(dimEnergy/dimTime/dimArea/pow4(dimTemperature),5.670367e-5);//
+			const dimensionedScalar emisivity(dimless,0.5);
+			const dimensionedScalar es(sigma*emisivity);
+			
+			const volScalarField& Tc = mesh().lookupObject<volScalarField>("T.solid");
+			
+			eqn += fvm::Sp(-2./R*(h+es*pow3(Tc)),Tc) + 2./R*(h*Tinf+es*pow4(Tinf));
+        #};
+		
+		codeInclude
+            #{
+				#include "fvCFD.H"
+				#include "fvMatrices.H"
+                #include "fvmSup.H"
+            #};
+			
+		codeOptions
+		#{
+			
+		#};
+			
+		codeCorrect
+            #{
+            #};
+			
+		codeConstrain
+            #{
+            #};
+			
+		codeAddSupRho
+        #{
+             $codeAddSup;
+        #};
+	
+}
+
+
+// ************************************************************************* //

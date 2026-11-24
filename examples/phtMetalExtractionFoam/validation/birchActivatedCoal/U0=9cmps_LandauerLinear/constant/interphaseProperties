@@ -19,7 +19,6 @@ FoamFile
 relativeThermalConductivityModel
 {
     type        LandauerLinear;
-    B           2; 
 }
 
 heatTransferModel
@@ -39,10 +38,5 @@ virtualMassModel
 {
     type        none;      // or none, constant, simple
 }
-
-//virtualMassCoeff    0;
-//d                   2e-3;
-//Kh0                 2.5e4;
-//KhOrder             #eval "2./3";
 
 // ************************************************************************* //

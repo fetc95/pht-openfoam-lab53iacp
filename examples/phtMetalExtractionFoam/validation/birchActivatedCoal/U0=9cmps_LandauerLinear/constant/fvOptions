@@ -15,24 +15,16 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-h 12;//56;//
-Tinf 300;
-R 0.0125;
-emisivity 0.4;
-
 avgHeatLoss
 {
 	type    scalarCodedSource;
 	
-//	scalarCodedSourceCoeffs
-//	{
 	    selectionMode     all;
 		fields            (T.solid);
 		name              volHeatLoss;
 		
 		codeAddSup
         #{
-        //    const Time& time = mesh().time();
 			const dimensionedScalar Tinf(dimTemperature,300);
 			const dimensionedScalar h(dimEnergy/dimTime/dimArea/dimTemperature,6);
 			const dimensionedScalar R(dimLength,0.0125);
@@ -40,16 +32,9 @@ avgHeatLoss
 			const dimensionedScalar emisivity(dimless,0.95);
 			const dimensionedScalar es(sigma*emisivity);
 			
-//            const scalarField& V = mesh().V();
 			const volScalarField& Tc = mesh().lookupObject<volScalarField>("T.solid");
-//			const volScalarField Su("Su111",2/R*(h*Tinf + es*pow4(Tinf))*Tc/Tc);
-//			const volScalarField Sp("Sp111",2/R*(h + es*pow3(Tc)));
-//			scalarField& sourceVec = eqn.source();
-//			scalarField& diagVec = eqn.diag();
 			
 			eqn += fvm::Sp(-2./R*(h+es*pow3(Tc)),Tc) + 2./R*(h*Tinf+es*pow4(Tinf));
-//			sourceVec += Su.primitiveField()*V;
-//			diagVec += Sp.primitiveField()*V;
         #};
 		
 		codeInclude
@@ -75,9 +60,7 @@ avgHeatLoss
 		codeAddSupRho
         #{
              $codeAddSup;
-        #};
-//	}
-	
+        #};	
 }
 
 
