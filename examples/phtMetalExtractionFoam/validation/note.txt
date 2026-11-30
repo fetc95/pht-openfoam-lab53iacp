@@ -1,2 +1,2 @@
-Birch coal ---
+Birch coal --- see [https://doi.org/10.1134/S0012501608070014]
 Birch activated coal --- see experiment [https://doi.org/10.1007/s11172-011-0180-1].
