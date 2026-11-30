@@ -4,6 +4,10 @@ file=$WM_PROJECT_PHT53_DIR/src/thermophysicalModels
 wclean $file/speciePHT53
 wclean $file/solidSpeciePHT53
 wclean $file/solidPHT53Thermo
+file=$WM_PROJECT_PHT53_DIR/src/filtrationCombustionTools
+wclean $file/porosityKinematics
+wclean $file/reactionRateModels
+wclean $file/derivedFvPatchFields
 #
 file=$FOAM_PHT53_SOLVERS/porousHeatTransfer
 wclean $file/porousHeatTransferFoam

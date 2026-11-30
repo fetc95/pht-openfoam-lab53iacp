@@ -6,6 +6,10 @@ wmake $file/speciePHT53
 wmake $file/solidSpeciePHT53
 wmake $file/solidPHT53Thermo
 wmake $file/reactionPHT53Thermo
+file=$WM_PROJECT_PHT53_DIR/src/filtrationCombustionTools
+wmake $file/porosityKinematics
+wmake $file/reactionRateModels
+wmake $file/derivedFvPatchFields
 #compiling solvers
 file=$FOAM_PHT53_SOLVERS/porousHeatTransfer
 wmake $file/phtEnthalpyFoam
