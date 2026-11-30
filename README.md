@@ -30,7 +30,7 @@ For solver **phtEnthalpyFoam**, cite work \[1].
 
 For solver **porousHeatTransferFoam**, cite work \[2].
 
-For solver **phtMetalExtractionFoam**, cite work \[2].
+For solver **phtMetalExtractionFoam**, cite work \[3].
 
 ### References
 
