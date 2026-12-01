@@ -28,7 +28,7 @@ Application
     phtMetalExtractionFoam
 
 Group
-    grpCompressibleSolvers
+    grpPorousHeatTransferSolvers
 
 Description
     Transient solver for porous media containing combustibles 
