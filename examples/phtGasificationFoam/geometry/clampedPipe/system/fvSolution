@@ -1,0 +1,176 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1906                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    "rho.*|eta.*"
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       0;
+        relTol          0;
+    }
+
+    p
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-14;
+        relTol          0.01;
+    }
+
+    pFinal
+    {
+        $p;
+        relTol          0;
+    }
+	
+	/*p
+	{
+		solver          smoothSolver;
+        smoother        GaussSeidel;
+        tolerance       1e-06;
+        relTol          0.01;
+	}
+	
+	pFinal
+	{
+		$p;
+        relTol          0;
+	}*/
+
+    "(U|h.fluid)"
+    {
+        solver          PBiCGStab;
+        preconditioner  DILU;
+        tolerance       1e-6;
+        relTol          0.01;
+    }
+
+    "(U|h.fluid)Final"
+    {
+        $U;
+        relTol          0;
+    }
+	
+	Yi
+    {
+        solver          PBiCGStab;
+        preconditioner  DILU;
+        tolerance       1e-14;
+        relTol          0;
+    }
+	
+	/*"U|h|Conc"
+	{
+		solver          smoothSolver;
+		smoother        DILU;
+		tolerance       1e-08;
+		relTol          0.0001;
+	}
+	
+	"(U|h|Conc)Final"
+	{
+		$U
+		relTol          0;
+	}*/
+	
+	T.solid
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-06;
+        relTol          0.01;
+    }
+
+	T.solidFinal
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-06;
+        relTol          0;
+    }
+
+/*	T.solidFinal
+	{
+		solver          smoothSolver;
+        smoother        GaussSeidel;
+        tolerance       1e-06;
+        relTol          0;
+	}*/
+}
+
+PIMPLE
+{
+    momentumPredictor no;
+    nOuterCorrectors 20;
+    nCorrectors     2;
+    nNonOrthogonalCorrectors 0;
+    pRefCell        0;
+    pRefValue       1e5;
+    SIMPLErho       yes;
+	consistent      no;
+	
+	residualControl
+    {
+        /*U
+        {
+                tolerance  1e-5;
+                relTol      0;
+        }*/
+        p
+        {
+                tolerance  1e-4;
+                relTol      0;
+        }
+		"T.solid|h.fluid"
+        {
+                tolerance  2e-5;
+                relTol      0;
+        }/**/
+     }
+}
+
+//TMax
+
+relaxationFactors
+{
+	fields
+    {
+        p      0.8;
+        pFinal   1;
+    }
+	
+    equations
+    {
+	//	".*"         0.8;
+		T.solid           0.6;
+		h.fluid            0.2;//0.1;
+		U            0.95;
+	"(T.solid)Final"            1;
+        h.fluidFinal                    1;
+    }
+}
+
+/********************************************
+
+
+
+********************************************/
+
+
+// ************************************************************************* //

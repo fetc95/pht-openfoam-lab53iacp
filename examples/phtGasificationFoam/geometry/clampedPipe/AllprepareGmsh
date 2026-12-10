@@ -1,0 +1,20 @@
+#!/bin/sh
+cd ${0%/*} || exit 1                        # Run from this directory
+. $WM_PROJECT_DIR/bin/tools/RunFunctions    # Tutorial run functions
+. $WM_PROJECT_USER_DIR/etc/runFunctions
+
+runApplication gmshToFoam gasifier.msh
+sed -i '/physicalType/d' constant/polyMesh/boundary
+modifyPatchTypes -wedge wedgeS1 -wedge wedgeS2 -wall walls
+
+restore0Dir
+
+cp constant/Porosity0.orig constant/Porosity0
+#runApplication setFields
+cp constant/Porosity0 0/Porosity
+
+runApplication checkMesh
+#runApplication $(getApplication) -dry-run
+paraFoam -touch -vtk
+
+#------------------------------------------------------------------------------
