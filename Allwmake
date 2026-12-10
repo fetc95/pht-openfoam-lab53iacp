@@ -14,3 +14,5 @@ wmake $file/derivedFvPatchFields
 file=$FOAM_PHT53_SOLVERS/porousHeatTransfer
 wmake $file/phtEnthalpyFoam
 wmake $file/porousHeatTransferFoam
+wmake $file/phtGasificationFoam
+wmake $file/phtMetalExtractionFoam
