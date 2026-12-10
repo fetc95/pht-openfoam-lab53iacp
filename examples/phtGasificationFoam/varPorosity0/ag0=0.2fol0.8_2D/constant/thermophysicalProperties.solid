@@ -1,0 +1,112 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1906                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      thermophysicalProperties.solid;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+thermoType
+{
+    type            heSolidThermo;
+    mixture         multiComponentMixture;
+    transport       constIso;//sutherland;//const;
+    thermo          hConst;
+    equationOfState rhoConst;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+species (PMMA);
+
+PMMA
+{
+	specie
+    {
+        molWeight       100;
+    }
+    thermodynamics
+    {
+        Cp              2170;
+        Hf              0;
+    }
+    transport
+    {
+		kappa 0.185;
+    }
+	
+	equationOfState
+    {
+        rho     1170;
+    }
+	
+	reaction
+	{
+		Q	0.87e6;
+		E	1.42e5;
+		k	3.2e9;
+	}
+}
+
+PE
+{
+	specie
+    {
+        molWeight       28;
+    }
+    thermodynamics
+    {
+        Cp              3000;
+        Hf              0;
+    }
+    transport
+    {
+		kappa 0.35;
+    }
+	
+	equationOfState
+    {
+        rho     917;
+    }
+	
+	reaction
+	{
+		Q	1.1e6;
+		E	244e3;
+		k	9.6e13;
+	}
+}
+
+mixture
+{
+    specie
+    {
+        molWeight       28;
+    }
+    thermodynamics
+    {
+        Cp              1270;
+        Hf              0;
+    }
+    transport
+    {
+		kappa 1.2;
+    }
+	
+	equationOfState
+    {
+        rho     1150;
+    }
+}
+
+
+// ************************************************************************* //

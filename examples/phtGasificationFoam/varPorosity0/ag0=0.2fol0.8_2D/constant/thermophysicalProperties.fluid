@@ -1,0 +1,72 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1906                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      thermophysicalProperties.fluid;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+thermoType
+{
+    type            hePsiThermo;
+    mixture         multiComponentMixture;
+    transport       sutherland;//sutherland;//const;
+    thermo          hConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleEnthalpy;
+}
+
+pRef            2000000;
+
+species (propelant PMMA);
+inertSpecie propelant;
+
+propelant
+{
+    specie
+    {
+        molWeight       28;
+    }
+    thermodynamics
+    {
+        Cp              1040;
+        Hf              0;
+    }
+    transport
+    {
+		As           1.40673e-6;
+        Ts           111.0;
+    }
+}
+
+PE
+{
+	$propelant;
+	
+    specie
+    {
+        molWeight       28;
+    }
+}
+
+PMMA
+{
+	$propelant;
+	
+	specie
+    {
+        molWeight       100;
+    }
+}
+
+// ************************************************************************* //

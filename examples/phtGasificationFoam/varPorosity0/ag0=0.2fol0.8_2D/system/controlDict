@@ -1,0 +1,109 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v1906                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     phtGasificationFoam;
+
+startFrom       latestTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         500;
+
+deltaT          0.0001;//30;//0.1;
+
+writeControl    adjustableRunTime;
+
+writeInterval   10;//$deltaT;//3600;
+
+purgeWrite      0;
+
+writeFormat     binary;
+
+writePrecision  6;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   6;
+
+runTimeModifiable true;
+
+adjustTimeStep  yes;
+
+maxCo           10;
+
+maxDeltaT       0.01;
+
+functions 
+{ 
+//    #includeFunc  singleGraph
+    //#includeFunc  probes
+	/*div1
+	{
+		type            div;
+		libs            (fieldFunctionObjects);
+		field           phi;
+		writeControl    writeTime;
+	}*/
+/*	MdotInt
+	{
+		type            volFieldValue;
+		libs            (fieldFunctionObjects);
+		fields          (Mdot.solid);
+		operation		volIntegrate;
+		regionType		all;
+		writeControl    writeTime;
+		writeFields		false;
+	}
+	conversionDegree
+	{
+		type            volFieldValue;
+		libs            (fieldFunctionObjects);
+		fields          (eta.solid);
+		operation		volAverage;
+		regionType		all;
+		writeControl    writeTime;
+		writeFields		false;
+	}
+	Tout
+	{
+		type            surfaceFieldValue;
+		libs            (fieldFunctionObjects);
+		fields          (T.fluid);
+		operation		max;
+		regionType		patch;
+		name			outlet;
+		writeControl    writeTime;
+		writeFields		false;
+	}*/
+	/*phi0
+	{
+		type            surfaceFieldValue;
+		libs            (fieldFunctionObjects);
+		fields          (phi);
+		operation		max;
+		regionType		patch;
+		name			floor;
+		writeControl    writeTime;
+		writeFields		false;
+	}*/
+}
+
+// ************************************************************************* //
