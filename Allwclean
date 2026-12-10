@@ -12,3 +12,5 @@ wclean $file/derivedFvPatchFields
 file=$FOAM_PHT53_SOLVERS/porousHeatTransfer
 wclean $file/porousHeatTransferFoam
 wclean $file/phtEnthalpyFoam
+wclean $file/phtGasificationFoam
+wclean $file/phtMetalExtractionFoam
