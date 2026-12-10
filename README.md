@@ -12,6 +12,8 @@ In project **PHT OpenFOAM Lab53 IACP FEB RAS**, we develop the OpenFOAM solvers 
 
 **phtMetalExtractionFoam** — gas flow through a four-component reacting solid porous phase consisting of an inert, a combustible, a melting/evaporating component and an optional solid combustion product.
 
+**phtGasificationFoam** — gas flow through solid porous material which is gasified in accordance with Arrhenius law. The material can consist of multiple gasifiable components, and the transport of gasification products is included.
+
 ### Description
 
 The solvers were developed on [OpenFOAM from OpenCFD](www.openfoam.com) and tested for version v2412. Please do the following steps to compile:
@@ -30,7 +32,9 @@ For solver **phtEnthalpyFoam**, cite work \[1].
 
 For solver **porousHeatTransferFoam**, cite work \[2].
 
-For solver **phtMetalExtractionFoam**, cite work \[3].
+For solver **phtGasificationFoam**, cite work \[3].
+
+For solver **phtMetalExtractionFoam**, cite work \[4].
 
 ### References
 
@@ -38,5 +42,7 @@ For solver **phtMetalExtractionFoam**, cite work \[3].
    Novel computational model and important features // Int J Heat Mass Transf. 2022. V. 199, Article 123464. https://doi.org/10.1016/j.ijheatmasstransfer.2022.123464
 2. S. S. Fetsov, N. A. Lutsenko. A novel computational model and OpenFOAM solver for simulating thermal energy storages based on granular phase change materials: 
 Advantages and applicability // J Energy Storage. 2023. V. 65. Article 107294. https://doi.org/10.1016/j.est.2023.107294
-3. Fetsov S. S., Lutsenko N. A., Borovik K. G. Effect of phase transitions on combustion of porous carbon-containing media 
+3. Lutsenko N. A., Borovik K. G. Gasification of solid fuels in low-temperature gas generator: a new computational model and a study of the effect 
+of gasifier length // Int J Heat Mass Transf. 2024. V. 231. Article 125876. https://doi.org/10.1016/j.ijheatmasstransfer.2024.125876
+4. Fetsov S. S., Lutsenko N. A., Borovik K. G. Effect of phase transitions on combustion of porous carbon-containing media 
 with melting metal impurities // Int J Multiph Flow. 2026.V. 202. Article 105824. https://doi.org/10.1016/j.ijmultiphaseflow.2026.105824
