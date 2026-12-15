@@ -1,3 +1,5 @@
+//#include "reactionRateModel.H"
+
 Info<< "Reading reaction properties\n" << endl;
 
 IOdictionary reactionProperties
@@ -15,24 +17,28 @@ IOdictionary reactionProperties
 //------------------------------------- fuel combustion -------------------------------------------------------
 
 dictionary combDict(reactionProperties.subDict("heterogeneousCombustion"));
-scalarList combustionCoeffs(combDict.get<scalarList>("coeffs"));
+//dictionary stoichDict(combDict.subDict("stoichiometry"));
+//scalarList combustionCoeffs(combDict.get<scalarList>("coeffs"));
+scalarList stoichiometryCoeffs(combDict.get<scalarList>("stoichiometryCoeffs"));
 
 //Info<< combustionCoeffs << endl;
 //Info<< combustionCoeffs.size() << endl;
 
-if (combustionCoeffs.size() != 5)
+autoPtr<reactionRateModel> RRM = reactionRateModel::New(fuelRhoEff, combDict);
+
+if (stoichiometryCoeffs.size() != 3)
 {
 	FatalIOErrorIn(args.executable().c_str(), reactionProperties)
-        << "Entry combustionCoeffs must contain 5 values\n"
+        << "Entry stoichiometryCoeffs must contain 3 values\n"
         << combDict << exit(FatalIOError);
 }
 
-dimensionedScalar Q_comb(dimEnergy/dimMass,combustionCoeffs[0]);
-dimensionedScalar Acomb(dimless/dimTime,combustionCoeffs[1]);
-dimensionedScalar EdivR(dimTemperature,combustionCoeffs[2]);
-dimensionedScalar xi_g(dimless,combustionCoeffs[3]);
-dimensionedScalar xi_p(dimless,combustionCoeffs[4]);
-dimensionedScalar xi_gp(scalar(1)+xi_g-xi_p);
+dimensionedScalar Q_comb("reactionHeat",dimEnergy/dimMass,combDict);
+//dimensionedScalar Acomb(dimless/dimTime,combustionCoeffs[1]);
+//dimensionedScalar EdivR(dimTemperature,combustionCoeffs[2]);
+dimensionedScalar xi_g(dimless,stoichiometryCoeffs[0]);
+dimensionedScalar xi_p(dimless,stoichiometryCoeffs[1]);
+dimensionedScalar xi_gp(dimless,stoichiometryCoeffs[2]);//(scalar(1)+xi_g-xi_p);
 
 const word oxSpecie(combDict.get<word>("oxidiser"));
 if (!composition.species().found(oxSpecie))
@@ -51,7 +57,7 @@ if (!composition.species().found(gprodSpecie))
 }
 
 dimensionedScalar TCombInit(dimTemperature, combDict.getOrDefault<scalar>("Tcrit", 500));
-
+Info<< "CHECK\n" << endl;
 volScalarField Rcomb
 (
     IOobject
@@ -60,9 +66,9 @@ volScalarField Rcomb
         runTime.timeName(),
         mesh,
         IOobject::READ_IF_PRESENT,
-        IOobject::AUTO_WRITE
+        IOobject::NO_WRITE
     ),
-    thermoSFuel.rho()*Acomb*scalar(0)
+    thermoSFuel.rho()*RRM->RRC(fuelRhoEff,Tc)*scalar(0)
 );
 
 //------------------------------------- metal evaporation/condensation -------------------------------------------------------
@@ -119,6 +125,7 @@ volScalarField Rcnd
 );
 
 // Total mass source
+
 volScalarField RR
 (
     IOobject
@@ -139,10 +146,17 @@ Info<< "Oxidasion reaction equation:\n"
     << "\tSolid fuel + " << xi_g.value() << " " << oxSpecie << " = "
 	<< xi_gp.value() << " " << gprodSpecie << " + " << xi_p.value() << " Solid products"
 	<< endl;
+	
+/*if (scalar(1)+x_g.value()-xi_p.value()-xi_gp.value > SMALL)
+{
+	FatalIOErrorIn(args.executable().c_str(), reactionProperties)
+        << "Entry combustionCoeffs must contain 5 values\n"
+        << combDict << exit(FatalIOError);
+}*/
 
 Info<< "\tHeat of reaction = " << Q_comb.value() << " J/kg\n"
-	<< "\tReaction rate factor = " << Acomb.value() << " 1/s\n"
-	<< "\tTa = " << EdivR.value() << " K\n"
+	/*<< "\tReaction rate factor = " << Acomb.value() << " 1/s\n"
+	<< "\tTa = " << EdivR.value() << " K\n"*/
 	<< endl;
 	
 Info<< "Evaporation/condensation:\n"

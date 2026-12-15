@@ -1,32 +1,9 @@
+autoPtr<porosityKinematics> porKin(new porosityKinematics(mesh));
+
 Info<< "Reading porosity\n" << endl;
-volScalarField a_g
-(
-    IOobject
-    (
-        "Porosity",
-        runTime.timeName(),
-        mesh,
-        IOobject::MUST_READ,
-        IOobject::AUTO_WRITE
-    ),
-    mesh
-);
+volScalarField& a_g = porKin->Porosity();
 
-volScalarField a_g0
-(
-    IOobject
-    (
-        "Porosity0",
-        runTime.timeName(0),
-        mesh,
-        IOobject::MUST_READ,
-        IOobject::NO_WRITE
-    ),
-//    a_g
-	mesh
-);
-
-IOdictionary interphaseProperties
+/*IOdictionary interphaseProperties
 (
     IOobject
     (
@@ -36,6 +13,20 @@ IOdictionary interphaseProperties
         IOobject::MUST_READ_IF_MODIFIED,
         IOobject::NO_WRITE
     )
+);
+
+volScalarField a_g0
+(
+    IOobject
+    (
+        interphaseProperties.getOrDefault<word>("Porosity0Name","Porosity"),
+        runTime.timeName(0),
+        mesh,
+        IOobject::MUST_READ,
+        IOobject::NO_WRITE
+    ),
+//    a_g
+	mesh
 );
 
 // Porous frame resistance
@@ -80,4 +71,4 @@ volScalarField HTcoef
     ),
     mesh,
 	HTcoef0
-);
+);*/
