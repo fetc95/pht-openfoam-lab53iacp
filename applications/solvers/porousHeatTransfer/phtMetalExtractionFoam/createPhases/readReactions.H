@@ -57,7 +57,7 @@ if (!composition.species().found(gprodSpecie))
 }
 
 dimensionedScalar TCombInit(dimTemperature, combDict.getOrDefault<scalar>("Tcrit", 500));
-Info<< "CHECK\n" << endl;
+//Info<< "CHECK\n" << endl;
 volScalarField Rcomb
 (
     IOobject
