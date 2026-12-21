@@ -10,7 +10,7 @@ In project **PHT OpenFOAM Lab53 IACP FEB RAS**, we develop the OpenFOAM solvers 
 
 **porousHeatTransferFoam** — fluid flow in porous media. Optional modeling of phase transitions in the condenced phase like granular PCM. This solver allows one to model flows in packed bed thermal energy storages with phase changes.
 
-**phtMetalExtractionFoam** — gas flow through a four-component reacting solid porous phase consisting of an inert, a combustible, a melting/evaporating component and an optional solid combustion product.
+**phtMetalExtractionFoam** — gas flow through a four-component reacting solid porous phase consisting of an inert, a combustible, a melting/evaporating component and an optional solid combustion product. Evaporation condensation modeling is in the test mode.
 
 **phtGasificationFoam** — gas flow through solid porous material which is gasified in accordance with Arrhenius law. The material can consist of multiple gasifiable components, and the transport of gasification products is included.
 
