@@ -2,7 +2,7 @@
 
 OpenFOAM solvers for simulating heat transfer processes in porous media (porous heat transfer, PHT)
 
-### Overview
+## Overview
 
 In project **PHT OpenFOAM Lab53 IACP FEB RAS**, we develop the OpenFOAM solvers and libraries to simulate the transient fluid flow and heat transfer in porous media. The solvers are developed in the Laboratory of Fluid Mechanics of [Institute of Automation and Control Processes FEB RAS](https://iacp.dvo.ru/) and (earlier) [Far Eastern Federal University](https://dvfu.ru/).
 
@@ -14,7 +14,7 @@ In project **PHT OpenFOAM Lab53 IACP FEB RAS**, we develop the OpenFOAM solvers 
 
 **phtGasificationFoam** — gas flow through solid porous material which is gasified in accordance with Arrhenius law. The material can consist of multiple gasifiable components, and the transport of gasification products is included.
 
-### Description
+## Description
 
 The solvers were developed on [OpenFOAM from OpenCFD](www.openfoam.com) and tested for version v2412. Please do the following steps to compile:
 
@@ -24,7 +24,35 @@ The solvers were developed on [OpenFOAM from OpenCFD](www.openfoam.com) and test
 4. Run ". $HOME/.bashrc" in the prompt.
 5. Change directory to OpenFOAM-PHT53IACP and run ./Allwmake script.
 
-### Usage
+### Running features
+Solvers **phtGasificationFoam** and **phtMetalExtractionFoam** use a template based on porosity (gas volume fraction), ***true*** density and ***true*** velocity of the gas when calculating the gas dynamics, but the gas face flux `phi` actually represents Porosity\*Density\*Velocity. So, there is a question can arise how to use such OpenFOAM constraints as `flowRate[Inlet/Outlet]Velocity` and `fluxCorrectedVelocity` which do not use volume fraction field, but use `phi` which includes the volume fraction. Here is the brief instruction. When you need to set a volumetric flow rate using flow rate condition, choose `massFlowRate` mode, but type `Porosity` as `rho` field in the condition interface. 
+
+Example: 
+```
+type            flowRateInletVelocity;
+rho             Porosity;
+massFlowRate    0.1;
+value           (0 0 0);
+```
+
+When you need to set mass flow rate (integral of Porosity\*Density\*Velocity), use `rhoEff` (`rhoEff.fluid` in phtGasificationFoam) as `rho`.
+
+Example:
+```
+type            flowRateInletVelocity;
+rho             rhoEff;
+massFlowRate    0.1;
+value           (0 0 0);
+```
+
+When using `fluxCorrectedVelocity` boundary condition, it is mandatory to type `rhoEff` or `rhoEff.fluid` as `rho`. Otherwise the velocity value at the patch will not be calculated correctly.
+
+```
+type         fluxCorrectedVelocity;
+rho          rhoEff.fluid;
+```
+
+## Usage
 
 The project **PHT OpenFOAM Lab53 IACP FEB RAS** is released under [Creative Commons Attribution-NonCommercial 4.0 International Public License](https://creativecommons.org/licenses/by-nc/4.0/legalcode) (see file LICENSE in the main directory or www.creativecommons.org/licenses/by-nc/4.0/legalcode). The project **PHT OpenFOAM Lab53 IACP FEB RAS** is released in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Please feel free to extend, modify and use our solvers and libraries according to your requirement, but only for non-commerical usage. When using this project, please cite the project as follows:
 
@@ -36,7 +64,7 @@ For solver **phtGasificationFoam**, cite work \[3].
 
 For solver **phtMetalExtractionFoam**, cite work \[4].
 
-### References
+## References
 
 1. N. A. Lutsenko, S. S. Fetsov, K. G. Borovik, A. S. Kim. Gas flow and heat transfer in granular energy-releasing materials:
    Novel computational model and important features // Int J Heat Mass Transf. 2022. V. 199, Article 123464. https://doi.org/10.1016/j.ijheatmasstransfer.2022.123464
